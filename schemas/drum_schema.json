@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Drum Datasheet Schema",
+  "description": "Schema for Relief Drum / Pressure Vessel datasheets",
+  "type": "object",
+  "properties": {
+    "metaData": {
+      "type": "object",
+      "properties": {
+        "equipmentType": {
+          "type": "string",
+          "enum": ["DRUM", "VESSEL", "RELIEF_DRUM"],
+          "description": "Type of equipment"
+        },
+        "equipmentTag": {
+          "type": "string",
+          "description": "Unique equipment identifier (e.g., 01V-CABL3-1020)"
+        },
+        "equipmentName": {
+          "type": "string",
+          "description": "Descriptive name of equipment"
+        },
+        "documentNumber": {
+          "type": "string",
+          "description": "Datasheet document number"
+        },
+        "revisionNumber": {
+          "type": "number",
+          "description": "Document revision number"
+        }
+      }
+    },
+    "operatingData": {
+      "type": "object",
+      "title": "Operating Data",
+      "properties": {
+        "fluid": {
+          "type": "string",
+          "description": "Relief fluid or operating fluid type"
+        },
+        "temperature": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string", "enum": ["°F", "°C", "K"]}
+          }
+        },
+        "pressure": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string", "enum": ["psi", "bar", "kPa", "MPa"]}
+          }
+        },
+        "density": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        }
+      }
+    },
+    "designConditions": {
+      "type": "object",
+      "title": "Design Conditions",
+      "properties": {
+        "designPressure": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "designTemperature": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "ambientTemperature": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "externalCondition": {
+          "type": "string",
+          "description": "External condition (e.g., INDOOR)"
+        },
+        "fireProofing": {
+          "type": "string",
+          "description": "Fire proofing requirements"
+        },
+        "insulation": {
+          "type": "string",
+          "description": "Insulation type (e.g., NONE)"
+        },
+        "paintScheme": {
+          "type": "string",
+          "description": "Paint scheme specification"
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "title": "Materials",
+      "properties": {
+        "shellBody": {
+          "type": "string",
+          "description": "Shell/body material specification"
+        },
+        "heads": {
+          "type": "string",
+          "description": "Head material specification"
+        },
+        "gaskets": {
+          "type": "string",
+          "description": "Gasket material"
+        },
+        "internals": {
+          "type": "string",
+          "description": "Internal components material"
+        },
+        "corrosionAllowance": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "weldJointEfficiency": {
+          "type": "object",
+          "properties": {
+            "shell": {"type": "number"},
+            "head": {"type": "number"}
+          }
+        },
+        "designMetal": {
+          "type": "string",
+          "description": "Design metal specification"
+        }
+      }
+    },
+    "accessories": {
+      "type": "array",
+      "title": "Accessories Supplied by Seller",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemName": {
+            "type": "string",
+            "description": "Name of accessory item"
+          },
+          "specification": {
+            "type": "string",
+            "description": "Accessory specification"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantity required"
+          },
+          "selected": {
+            "type": "boolean",
+            "description": "Whether item is selected (marked)"
+          }
+        }
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "properties": {
+        "capacity": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "diameter": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "length": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"}
+          }
+        },
+        "orientation": {
+          "type": "string",
+          "enum": ["HORIZONTAL", "VERTICAL"]
+        }
+      }
+    }
+  }
+}

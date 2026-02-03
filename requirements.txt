@@ -1,0 +1,23 @@
+# Core Dependencies
+langchain>=0.1.0
+langgraph>=0.0.40
+langchain-google-genai>=1.0.0
+
+# LLM
+google-generativeai>=0.3.0
+
+# Image Processing (NO OCR - using vision LLM directly)
+Pillow>=10.2.0
+
+# Data Processing
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Logging and Monitoring
+loguru>=0.7.2
+
+# Graph Database
+neo4j>=5.14.0
