@@ -78,7 +78,6 @@ context_management_poc/
 
 - **Table Detection** - Auto-detect tables from full datasheets (YOLOv8, Table Transformer)
 - **Chatbot Interface** - Natural language queries over knowledge graph
-- **Vector Search** - Semantic search for similar tables/specifications
 
 ---
 
