@@ -175,20 +175,5 @@ Files generated in `output/`:
 - `aligned_data.json` - Schema-aligned validated data
 - `kg_export.json` - Knowledge graph structure (Neo4j compatible)
 
----
-
-## Future Enhancements (Not in Current POC)
-
-### 1. Table Detection Module
-
-Add upstream table detection to automate chunk extraction:
-
-```bash
-# Detect tables from full datasheets
-python detect_tables.py --input datasheets/ --output data/chunks/
-
-# Then process detected chunks
-python main.py
-```
 
 **Key Insight**: Knowledge graphs enable **"less context, more information"** - store everything once, query efficiently forever.
