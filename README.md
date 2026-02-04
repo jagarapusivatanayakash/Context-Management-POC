@@ -32,8 +32,6 @@ Multi-Page Datasheets (PDFs)
 
 **Current POC Scope**: Steps 2-5 (Core context management pipeline)
 
-**Context Reduction**: 30K tokens → 1.5K tokens (95% savings)
-
 ## File Structure
 
 ```
@@ -69,7 +67,7 @@ context_management_poc/
 
 1. **Context Compression** - Image → JSON (90% reduction)
 2. **Context Seclection** - Fetch only relevant schema sections (85% reduction)
-3. **Prompt Caching** - Cache system prompts (90% cost reduction)
+3. **Prompt Caching** - Cache system prompts (30% cost reduction)
 4. **Knowledge Graph** - Unify all data into queryable graph structure
 5. **Rolling Window** - Process tables chunk by chunk (not entire datasheet)
 6. **Scratchpads** - Store intermediate state between pipeline stages
@@ -87,9 +85,9 @@ context_management_poc/
 
 **Status**: ✅ ACTIVE
 
-- **Input**: Table images from `data/chunks/` (5K-10K tokens per image)
+- **Input**: Table images from `data/chunks/` (1k-2k tokens per image)
 - **Process**: Gemini Vision API extracts structured JSON (NO OCR needed)
-- **Output**: Compressed JSON with only table data (500-1K tokens)
+- **Output**: Compressed JSON with only table data (500 tokens)
 - **Savings**: 90% reduction - Image tokens → Structured JSON
 
 ### 2. Selective Schema Retrieval
